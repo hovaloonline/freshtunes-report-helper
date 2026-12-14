@@ -1,0 +1,9 @@
+node_modules/
+*.csv
+*.xlsx
+*.zip
+*.log
+.env
+.env.*
+*.pem
+*.key

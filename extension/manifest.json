@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "FreshTunes — загрузка отчётов",
+  "version": "1.0.3",
+  "description": "Пакетная загрузка детализаций начислений с текущей страницы FreshTunes и локальный журнал скачанных файлов.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "downloads",
+    "storage",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://freshtunes.ru/ft/*",
+        "https://freshtunes.com/ft/*"
+      ],
+      "js": [
+        "shared.js",
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "FreshTunes — отчёты",
+    "default_popup": "popup.html"
+  }
+}
